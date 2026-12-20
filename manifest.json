@@ -1,0 +1,17 @@
+{
+  "name": "LocalBeats Offline Music Player",
+  "short_name": "LocalBeats",
+  "description": "Ad-free offline music player stored locally in your browser.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%231db954'/%3E%3Cpath fill='%23121212' d='M256 96v212.3c-11.8-6.8-25.4-11-40-11-44.2 0-80 35.8-80 80s35.8 80 80 80 80-35.8 80-80V176h80V96H256z'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
