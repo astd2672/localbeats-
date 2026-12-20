@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>Offline Music Player</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <h1>LocalBeats</h1>
+      </div>
+      <label for="file-upload" class="upload-btn">
+        <span>+ Add Music</span>
+        <input type="file" id="file-upload" accept=".mp3,.wav,.m4a,audio/*" multiple hidden />
+      </label>
+    </header>
+
+    <!-- Now Playing Card -->
+    <section class="player-card">
+      <div class="album-art" id="album-art">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+      </div>
+
+      <div class="track-info">
+        <h2 id="track-title">No Track Selected</h2>
+        <p id="track-meta">Upload local audio files to start listening offline</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <span id="current-time">0:00</span>
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="duration">0:00</span>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls">
+        <button id="shuffle-btn" class="icon-btn" title="Shuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+          </svg>
+        </button>
+
+        <button id="prev-btn" class="icon-btn" title="Previous" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+
+        <button id="play-pause-btn" class="play-btn" title="Play/Pause" aria-label="Play or Pause">
+          <svg id="play-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" style="display: none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <button id="next-btn" class="icon-btn" title="Next" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+
+        <button id="repeat-btn" class="icon-btn" title="Repeat: Off" aria-label="Repeat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+          </svg>
+          <span id="repeat-badge" class="badge" style="display: none;">1</span>
+        </button>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="volume-container">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+        </svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+      </div>
+    </section>
+
+    <!-- Playlist Library -->
+    <section class="library-section">
+      <div class="library-header">
+        <h3>Saved Library (<span id="track-count">0</span>)</h3>
+      </div>
+      <ul class="playlist" id="playlist">
+        <li class="empty-state">No songs saved yet. Click "+ Add Music" to upload MP3, WAV, or M4A files.</li>
+      </ul>
+    </section>
+  </div>
+
+  <audio id="audio-player"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
